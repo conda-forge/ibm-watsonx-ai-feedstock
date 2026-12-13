@@ -3,9 +3,7 @@
 schema_version: 1
 
 context:
-  version: "1.5.14"
-  # Upstream requires-python is >=3.11,<3.15, so override the global 3.10 floor.
-  python_min: "3.11"
+  version: "1.9.2"
 
 package:
   name: ibm-watsonx-ai
@@ -13,7 +11,7 @@ package:
 
 source:
   - url: https://pypi.org/packages/source/i/ibm-watsonx-ai/ibm_watsonx_ai-${{ version }}.tar.gz
-    sha256: a756488bd57e87c0fc51be42dcba871143cfe0ac1e805c497c5047e1e4f13e9d
+    sha256: d45f88a539f0dd9e3e9c07c09c365979d9cb8fc1802333071006e02ba3103232
   # The PyPI sdist ships no license file (upstream packaging bug). Pull it from
   # the repo, pinned to a commit on the default branch (the repo publishes no tags).
   - url: https://raw.githubusercontent.com/IBM/watsonx-ai-python-sdk/67d74911f6159d971ef01ebfddb667fdd43b59df/LICENSE
@@ -23,11 +21,7 @@ source:
 build:
   number: 0
   noarch: python
-  script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-    # Upstream sdist wrongly ships top-level `docs` and `scripts` packages;
-    # drop them so they don't pollute site-packages.
-    - rm -rf $SP_DIR/docs $SP_DIR/scripts
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
@@ -44,7 +38,8 @@ requirements:
     # compatible with both markers.
     - pandas >=0.24.2,<2.4.0
     - certifi
-    - lomond
+    # upstream: "version 0.3.4 seems to be broken"
+    - lomond <0.3.4
     - tabulate
     - packaging
     - ibm-cos-sdk >=2.12.0,<2.15.0
